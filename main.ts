@@ -22,7 +22,7 @@ const pr=()=>{let x=t[i++];if(!x)throw 0;let c=x[0];if(+x==x)return[0,+x];if(c==
 const un=()=>{let s=1;while(is("-")||is("+"))s*=t[i++]=="-"?-1:1;let a=pr();while(is("%"))a=[7,a],i++;return s<0?[6,"-",a]:a};
 let z=ex(0);if(i<t.length)throw 0;return z};
 const solve=txt=>{let M={},L=[];
-for(let ln of txt.split("\n")){let w=ln.split("\t"),[c,r]=cr(w[0]),ct=w[1]||"",f=ct[0]=="=",a=null,s=[],q=[];if(f)try{a=pf(ct.slice(1),s,q)}catch{a=[2]}let o={c,r,f,a,s,q,k:w[0],v:K(ct)};M[r*32+c]=o;if(f)L.push(o)}
+for(let ln of txt.split("\n")){if(!ln)continue;let w=ln.split("\t"),[c,r]=cr(w[0]),ct=w[1]||"",f=ct[0]=="=",a=null,s=[],q=[];if(f)try{a=pf(ct.slice(1),s,q)}catch{a=[2]}let o={c,r,f,a,s,q,k:w[0],v:K(ct)};M[r*32+c]=o;if(f)L.push(o)}
 for(let o of L){let d=[];for(let x of o.s){let g=M[x[2]*32+x[1]];g&&g.f&&d.push(g)}for(let x of o.q)for(let g of L)g.c>=x[1]&&g.c<=x[3]&&g.r>=x[2]&&g.r<=x[4]&&d.push(g);o.d=d}
 let G=0;for(let o of L){G++;let q=[o];while(q.length){let v=q.pop();for(let w of v.d){if(w===o){o.z=1;q.length=0;break}if(w.g!==G){w.g=G;q.push(w)}}}}
 const V=(c,r)=>{let x=M[r*32+c];if(!x||!x.f)return x?x.v:null;if(x.z)return["#CIRC!"];if("m"in x)return x.m;let v;try{v=ev(x.a)}catch(e){v=Y(e)?e:[_v]}return x.m=v==null?0:v};
